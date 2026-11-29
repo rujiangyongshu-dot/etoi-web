@@ -51,7 +51,7 @@ for i, sl in enumerate(cfg['SLIDES']):
     im.save(os.path.join(out_img, fn), quality=80, optimize=True, progressive=True)
     slides.append({'img': fn, 'full': full, 't': sl['t']})
 
-d = SRC['d']; s = min(1800 / d.width, 1800 / d.height, 1)
+d = SRC['d'] if 'd' in SRC else SRC[next(iter(cfg['IMAGES']))]; s = min(1800 / d.width, 1800 / d.height, 1)
 d.resize((int(d.width * s), int(d.height * s)), Image.LANCZOS).save(os.path.join(out_img, 'hero.jpg'), quality=82, optimize=True, progressive=True)
 # OGP 1200x630
 r = max(1200 / d.width, 630 / d.height); og = d.resize((int(d.width * r) + 1, int(d.height * r) + 1), Image.LANCZOS)
