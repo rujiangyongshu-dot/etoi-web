@@ -25,9 +25,12 @@ def view(k, c):
 # --- キャプションの分解 ---
 lines = cap.splitlines()
 title_line = lines[0].lstrip('🎨').strip()
-m = re.match(r'(.+?)（(.+)）$', title_line)
+m0 = re.match(r'(.+?)（([A-Za-z][^（）]*)）(.*)$', title_line)  # 例「積みわら（夏の終わり）（Stacks of Wheat (End of Summer), 1890〜91）ほか」
+m = None if m0 else re.match(r'(.+?)（(.+)）$', title_line)
 title_ja, title_orig = (m.group(1), m.group(2)) if m else (title_line, '')
-if not m:  # 例「作品名（原題, 年）ほか全6点の連作」
+if m0:
+    title_ja, title_orig = (m0.group(1) + ' ' + m0.group(3).strip()).strip(), m0.group(2)
+elif not m:  # 例「作品名（原題, 年）ほか全6点の連作」
     m2 = re.match(r'(.+?)（(.+)）(.+)$', title_line)
     if m2: title_ja, title_orig = m2.group(1) + ' ' + m2.group(3).strip(), m2.group(2)
 artist_line = lines[1].lstrip('—').strip()
