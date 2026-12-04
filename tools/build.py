@@ -55,7 +55,7 @@ for w in works:
     rel = [x for x in works if x['theme'] == w['theme'] and x is not w]
     rel += [x for x in works if x['theme'] != w['theme'] and x is not w]
     path = '/works/%s/' % w['slug']
-    desc = '%s%s ― %s《%s》を、仕事と人生の言葉で読み解きます。' % (w['slides'][0]['t'][0], w['slides'][0]['t'][1], w['artist_ja'], w['title_ja'])
+    desc = '%s ― %s《%s》を、仕事と人生の言葉で読み解きます。' % (''.join(w['slides'][0]['t'][:2]), w['artist_ja'], w['title_ja'])
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": w['hook'], "description": desc,
           "image": site['base_url'] + '/static/img/%s/og.jpg' % w['no'], "inLanguage": "ja",
           "author": {"@type": "Organization", "name": site['operator']}, "publisher": {"@type": "Organization", "name": "ETOI"},
